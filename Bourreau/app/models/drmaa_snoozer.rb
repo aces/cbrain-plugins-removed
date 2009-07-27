@@ -9,10 +9,12 @@
 # $Id$
 #
 
+#A dummy task (subclass of DrmaaTask) that simply sleeps for a few seconds.
 class DrmaaSnoozer < DrmaaTask
 
   Revision_info="$Id$"
 
+  #See DrmaaTask.
   def setup
     io = File.new("testsetup.txt","w")
     io.puts "Snoozing\n"
@@ -20,6 +22,7 @@ class DrmaaSnoozer < DrmaaTask
     true
   end
 
+  #See DrmaaTask.
   def drmaa_commands
     params  = self.params
     howlong = params[:howlong] || 20
@@ -32,6 +35,7 @@ class DrmaaSnoozer < DrmaaTask
     ]
   end
 
+  #See DrmaaTask.
   def save_results
     system("tar -cpf /tmp/snoozer#{self.object_id}.tar .")
     true
