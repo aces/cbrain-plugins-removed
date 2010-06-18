@@ -1,0 +1,22 @@
+class JivFile < FileCollection
+  
+  def format_name
+    "JIV"
+  end
+  
+  def base_name
+    @base_name ||= self.name.sub(/\.jiv$/, "")
+  end
+  
+  def header_path
+    @header_path ||= self.name + '/' + self.base_name + '.header'
+  end
+  
+  def raw_byte_path
+    @raw_byte_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.raw_byte/  }
+  end
+  
+  def gzipped?
+    @gzipped ||= self.raw_byte_path =~ /\.gz$/
+  end
+end
