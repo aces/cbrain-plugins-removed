@@ -1,4 +1,17 @@
+
+#
+# CBRAIN Project
+#
+# JivFile model
+#
+# Original author: Tarek Sherif
+#
+# $Id$
+#
+
 class JivFile < FileCollection
+
+  Revision_info="$Id$"
   
   def format_name
     "JIV"
@@ -19,4 +32,5 @@ class JivFile < FileCollection
   def gzipped?
     @gzipped ||= self.raw_byte_path =~ /\.gz$/
   end
+
 end
