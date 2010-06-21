@@ -22,7 +22,7 @@ class JivFile < FileCollection
   end
   
   def header_path
-    @header_path ||= self.name + '/' + self.base_name + '.header'
+    @header_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.header$/  }
   end
   
   def raw_byte_path
