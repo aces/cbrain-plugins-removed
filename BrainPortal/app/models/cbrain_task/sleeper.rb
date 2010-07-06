@@ -9,9 +9,9 @@
 # $Id$
 #
 
-#A dummy task (subclass of CbrainTask::PortalTask) that simply sleeps for a few seconds on the
+#A dummy task (subclass of PortalTask) that simply sleeps for a few seconds on the
 #cluster.
-class CbrainTask::Sleeper < CbrainTask::PortalTask
+class CbrainTask::Sleeper < PortalTask
 
   Revision_info="$Id$"
 

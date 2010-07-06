@@ -9,8 +9,8 @@
 # $Id$
 #
 
-#A dummy task (subclass of CbrainTask::ClusterTask) that simply sleeps for a few seconds.
-class CbrainTask::Snoozer < CbrainTask::ClusterTask
+#A dummy task (subclass of ClusterTask) that simply sleeps for a few seconds.
+class CbrainTask::Snoozer < ClusterTask
 
   Revision_info="$Id$"
 
