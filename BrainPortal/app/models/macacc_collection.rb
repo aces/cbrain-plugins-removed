@@ -1,10 +1,10 @@
 class MacaccCollection < FileCollection
-  
-  def pretty_type
+
+  def pretty_type   #:nodoc
     "(Macacc)"
   end
 
-  def content(options)
+  def content(options) #:nodoc
     if options[:model] 
       #self.provider_readhandle(self.get_model(option[:model]))
       {:sendfile => "public/models/surf_reg_model_both.obj" }
@@ -26,7 +26,9 @@ class MacaccCollection < FileCollection
                                
   private
 
-  def build_path(modality,sk,stat,vertex) #:nodoc
+  #Build the path to the Macacc file associated with the vertex selected and 
+  #parameters provided by interface
+  def build_path(modality,sk,stat,vertex) 
     stat=get_stat_path(stat)
     modality=get_modality_path(modality)
     #if the stat is invalid return false to show an error
@@ -37,7 +39,8 @@ class MacaccCollection < FileCollection
     end
   end
   
-  def get_modality_path(modality) 
+  #Generate the modality folder name  in path
+  def get_modality_path(modality)
     if modality == "CT"
       "ICBM152_#{modality}_MACACC_mean"
     else
@@ -45,6 +48,7 @@ class MacaccCollection < FileCollection
     end
   end
 
+  # Generate the statistic folder name in path
   def get_stat_path(stat)#:nodoc
     if stat == "P1"
        "RTF_C_map/RTF_C_"
