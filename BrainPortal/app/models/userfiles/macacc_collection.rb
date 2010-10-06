@@ -1,5 +1,8 @@
 class MacaccCollection < FileCollection
 
+  reset_viewers 
+  has_viewer    :macacc_collection
+
   def pretty_type   #:nodoc
     "(Macacc)"
   end
@@ -17,10 +20,6 @@ class MacaccCollection < FileCollection
         end
         {:gzip => data}
       end
-    elsif options[:viewer]
-      {:partial => "userfiles/content/macacc_collection_viewer", :locals => { :userfile => self}}
-    else
-      {:partial => "userfiles/content/macacc_collection", :locals => {:userfile => self}}
     end
   end
                                
