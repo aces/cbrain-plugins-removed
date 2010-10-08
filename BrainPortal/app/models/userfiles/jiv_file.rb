@@ -13,6 +13,8 @@ class JivFile < FileCollection
 
   Revision_info="$Id$"
   
+  has_viewer :name  => "Jiv File", :partial  => "jiv_file", :if  => :is_locally_synced? 
+  
   def format_name
     "JIV"
   end
