@@ -3,10 +3,6 @@ class MacaccCollection < FileCollection
   reset_viewers 
   has_viewer    :macacc_collection
 
-  def pretty_type   #:nodoc
-    "(Macacc)"
-  end
-
   def content(options) #:nodoc
     if options[:model] 
       #self.provider_readhandle(self.get_model(option[:model]))
