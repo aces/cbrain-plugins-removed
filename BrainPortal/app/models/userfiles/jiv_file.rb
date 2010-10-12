@@ -19,6 +19,10 @@ class JivFile < FileCollection
     "JIV"
   end
   
+  def self.file_name_pattern
+    /\.jiv$/i
+  end
+  
   def base_name
     @base_name ||= self.name.sub(/\.jiv$/, "")
   end
