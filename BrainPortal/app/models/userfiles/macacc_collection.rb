@@ -1,5 +1,7 @@
 class MacaccCollection < FileCollection
 
+  Revision_info="$Id$"
+
   reset_viewers 
   has_viewer    :macacc_collection
 
