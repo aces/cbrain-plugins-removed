@@ -1,6 +1,6 @@
 <% subject_id = @userfile.get_format(:jiv).id %>
 <br>
-<% ajax_form_tag jiv_display_path, :target  => "#jiv_viewer", :reset_form  => false do %>
+<%= ajax_form_tag jiv_display_path, :target  => "#jiv_viewer", :reset_form  => false do %>
   Jiv Viewer: 
   <%= hidden_field_tag "subjects[]",  subject_id %>
   <%= select_tag("format_#{subject_id}", options_for_select(%w{ gray hotmetal spectral red green blue mni_labels})) %>
