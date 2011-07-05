@@ -11,7 +11,7 @@
 
 class JivFile < FileCollection
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
   
   has_viewer :partial  => "jiv_file", :if  => :is_locally_synced? 
   
