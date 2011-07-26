@@ -13,7 +13,7 @@
 #cluster.
 class CbrainTask::Sleeper < PortalTask
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
 end
 
