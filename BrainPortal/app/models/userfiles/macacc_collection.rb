@@ -1,6 +1,6 @@
 class MacaccCollection < FileCollection
 
-  Revision_info="$Id$"
+  Revision_info=CbrainFileRevision[__FILE__]
 
   reset_viewers 
   has_viewer    :macacc_collection
