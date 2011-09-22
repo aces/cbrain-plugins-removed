@@ -5,21 +5,8 @@ class MacaccCollection < FileCollection
   reset_viewers 
   has_viewer    :macacc_collection
 
-  def content(options) #:nodoc
-    if options[:model] 
-      #self.provider_readhandle(self.get_model(option[:model]))
-      {:sendfile => "public/models/surf_reg_model_both.obj" }
-    elsif options[:vertex]
-      path = build_path(options[:modality],options[:sk],options[:statistic],options[:vertex])
-      if path #make sure the path returned is valid
-        data = ""
-        self.provider_readhandle(path) do |f|
-          data = f.read
-        end
-        {:gzip => data}
-      end
-    end
-  end
+  has_content   :model_file
+  has_content   :method  => :get_vertex, :type => :gzip
                                
   private
 
@@ -63,7 +50,24 @@ class MacaccCollection < FileCollection
     #pending implementatino
   end
 
+  ###############################
+  #
+  # Content loaders
+  #
+  ###############################
 
-    
+  def model_file
+    "public/models/surf_reg_model_both.obj" 
+  end
 
+  def vertex_file(modality, sk, statistic, vertex)
+    path = build_path(modality, sk, statistic, vertex)
+    if path #make sure the path returned is valid
+      data = ""
+      self.provider_readhandle(path) do |f|
+        data = f.read
+      end
+      data
+    end
+  end
 end
