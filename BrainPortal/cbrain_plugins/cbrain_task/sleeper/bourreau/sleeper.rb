@@ -16,25 +16,26 @@ class CbrainTask::Sleeper < ClusterTask
 
   def setup #:nodoc:
     io = File.new("testsetup.txt","w")
-    io.puts "Allo\n"
+    io.puts "Hello #{self.bname_tid}\n"
     io.close
     true
   end
 
   def cluster_commands #:nodoc:
     params  = self.params
-    howlong = params[:howlong] || 2000
+    howlong = params[:howlong]
+    howlong = 2000 if howlong.blank? || howlong.to_i <= 0 || howlong.to_i > 2000
     [
       "pwd",
       "env",
       "cat testsetup.txt",
       "ls /does/not/exist",
-      "sleep #{howlong}"
+      "sleep #{howlong.to_i}"
     ]
   end
 
   def save_results #:nodoc:
-    system("tar -cpf /tmp/sleeper#{self.object_id}.tar .")
+    self.addlog("There are no results to save in this dummy task.")
     true
   end
 
