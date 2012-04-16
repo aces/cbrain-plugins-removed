@@ -55,7 +55,7 @@ class MacaccCollection < FileCollection
   end
 
   # Generate the statistic folder name in path
-  def get_stat_path(stat)#:nodoc
+  def get_stat_path(stat) #:nodoc
     if stat == "P1"
       "RTF_C_map/RTF_C_"
     elsif stat == "P2"
@@ -78,11 +78,11 @@ class MacaccCollection < FileCollection
   #
   ###############################
 
-  def model_file
+  def model_file #:nodoc:
     "public/models/surf_reg_model_both.obj" 
   end
 
-  def vertex_file(modality, sk, statistic, vertex)
+  def vertex_file(modality, sk, statistic, vertex) #:nodoc:
     path = build_path(modality, sk, statistic, vertex)
     if path #make sure the path returned is valid
       data = ""

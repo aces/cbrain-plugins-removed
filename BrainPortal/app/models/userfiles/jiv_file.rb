@@ -26,27 +26,27 @@ class JivFile < FileCollection
   
   has_viewer :partial  => "jiv_file", :if  => :is_locally_synced? 
   
-  def format_name
+  def format_name #:nodoc:
     "JIV"
   end
   
-  def self.file_name_pattern
+  def self.file_name_pattern #:nodoc:
     /\.jiv$/i
   end
   
-  def base_name
+  def base_name #:nodoc:
     @base_name ||= self.name.sub(/\.jiv$/, "")
   end
   
-  def header_path
+  def header_path #:nodoc:
     @header_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.header$/  }
   end
   
-  def raw_byte_path
+  def raw_byte_path #:nodoc:
     @raw_byte_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.raw_byte/  }
   end
   
-  def gzipped?
+  def gzipped? #:nodoc:
     @gzipped ||= self.raw_byte_path =~ /\.gz$/
   end
 
