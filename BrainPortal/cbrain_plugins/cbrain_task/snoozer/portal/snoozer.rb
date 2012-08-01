@@ -20,8 +20,8 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
-#A dummy task (subclass of PortalTask) that simply sleeps for a few seconds on the
-#cluster.
+# A dummy task (subclass of PortalTask) that simply sleeps for a few seconds on the
+# cluster.
 class CbrainTask::Snoozer < PortalTask
 
   Revision_info=CbrainFileRevision[__FILE__]

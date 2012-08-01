@@ -20,6 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
+# Model to represent a Macacc dataset.
 class MacaccCollection < FileCollection
 
   Revision_info=CbrainFileRevision[__FILE__]
