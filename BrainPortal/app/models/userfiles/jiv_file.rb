@@ -20,6 +20,8 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
+# Model for JIV files; it's structured as a subdirectory
+# with two files: a .header file and a .raw_byte file.
 class JivFile < FileCollection
 
   Revision_info=CbrainFileRevision[__FILE__]

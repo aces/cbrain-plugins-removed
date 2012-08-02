@@ -20,7 +20,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.  
 #
 
-#A dummy task (subclass of ClusterTask) that simply sleeps for a few seconds.
+# A dummy task (subclass of ClusterTask) that simply sleeps for a few seconds.
 class CbrainTask::Snoozer < ClusterTask
 
   Revision_info=CbrainFileRevision[__FILE__]
