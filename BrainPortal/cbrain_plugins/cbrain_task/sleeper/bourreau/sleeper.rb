@@ -23,7 +23,7 @@
 # A dummy task (subclass of ClusterTask) that simply sleeps for a few seconds.
 class CbrainTask::Sleeper < ClusterTask
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def setup #:nodoc:
     io = File.new("testsetup.txt","w")

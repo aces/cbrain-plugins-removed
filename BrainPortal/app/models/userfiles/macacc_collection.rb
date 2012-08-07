@@ -23,7 +23,7 @@
 # Model to represent a Macacc dataset.
 class MacaccCollection < FileCollection
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   reset_viewers 
   has_viewer    :macacc_collection
