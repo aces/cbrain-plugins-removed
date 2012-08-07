@@ -55,8 +55,8 @@ class MacaccCollection < FileCollection
     end
   end
 
-  # Generate the statistic folder name in path
-  def get_stat_path(stat) #:nodoc
+  #Generate the statistic folder name in path
+  def get_stat_path(stat)
     if stat == "P1"
       "RTF_C_map/RTF_C_"
     elsif stat == "P2"
@@ -69,7 +69,7 @@ class MacaccCollection < FileCollection
 
   end
 
-  def get_model#:nodoc
+  def get_model #:nodoc:
     #pending implementatino
   end
 
