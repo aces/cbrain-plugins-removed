@@ -24,7 +24,7 @@
 # with two files: a .header file and a .raw_byte file.
 class JivFile < FileCollection
 
-  Revision_info=CbrainFileRevision[__FILE__]
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
   
   has_viewer :partial  => "jiv_file", :if  => :is_locally_synced? 
   
