@@ -1,0 +1,70 @@
+
+<%-
+#
+# CBRAIN Project
+#
+# Copyright (C) 2008-2012
+# The Royal Institution for the Advancement of Learning
+# McGill University
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+#
+-%>
+
+Input PIANO PET files:
+<ul>
+  <% params[:interface_userfile_ids].each do |id| %>
+  <li><%= link_to_userfile_if_accessible(id) %></li>
+  <% end %>
+</ul>
+
+<!-- Output Name -->
+Output name: <br/>
+<%= form.params_text_field :output_name %><br/>
+<small class="medium_paragraph">
+  If you don't fill this option, the output name will have the following format {input_name_without_extension}-{task_number}-{run_number}<br>
+  Otherwise, the output name will have the following format {output_name}-{task_number}-{run_number}<br/>
+</small>
+
+<!-- Other options -->
+<p>
+Reference region:
+<select name="<%= :ref_region.to_la %>">
+  <%= options_for_select( [ [ "(Select reference region)", "" ],
+                            [ "cerebellum",                "ref1" ],
+                            [ "pons",                      "ref2" ]
+                          ], params[:ref_region]) %>
+</select>
+
+<p>
+PET processing resolution:
+<select name="<%= :pet_resolution.to_la %>">
+  <%= options_for_select( [ [ "(Select a resolution)", "" ],
+                            [ "1mm",                   "1" ],
+                            [ "2mm",                   "2" ],
+                            [ "3mm",                   "3" ]
+                          ], params[:pet_resolution]) %>
+</select>
+
+<p>
+<%= form.params_check_box :grey_matter_correction %><%= form.params_label :grey_matter_correction, "Run with grey matter correction." %><br/>
+
+<!-- Fake run -->
+ <hr>
+ <BIG>Fake run:</BIG><P>
+ Enter the numeric ID of a pre-existing Piano Output(s) to use it as 'pretend' output(s),</br>
+ you must enter one ID by input collection, IDs need to be separated by white spaces</br>
+ <%= form.params_text_field :fake_run_pianocollection_ids %>
+
+
