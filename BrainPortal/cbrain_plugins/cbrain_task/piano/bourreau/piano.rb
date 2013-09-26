@@ -58,20 +58,19 @@ class CbrainTask::Piano < ClusterTask
     params       = self.params
 
     # Fix for multiple run
-    fake_id      = params[:fake_ids].first 
     t1           = params[:t1]
     pet          = params[:pet]
 
     out_relpath  = output_name_relpath
     FileUtils.remove_entry("#{out_relpath}",true)
 
-    unless fake_id.blank?
-      self.addlog("Triggering fake run with pre-saved collection ID '#{fake_id}'.")
-      pcol = FileCollection.find(fake_id)
-      pcol.sync_to_cache
-      pcol_path = pcol.cache_full_path
-      FileUtils.cp_r(pcol_path,"#{out_relpath}")
-    end
+    # find fake_id for output FileCollection
+    fake_out  = Userfile.find(:all, :conditions => ['name LIKE ?', "%#{out_relpath}_n%"]).first ||  Userfile.find(:all, :conditions => ['name LIKE ?', "%adni_002_S_1155_BL_n%"]).first
+    fake_id   = fake_out.id 
+    pcol      = FileCollection.find(fake_id)
+    pcol.sync_to_cache
+    pcol_path = pcol.cache_full_path
+    FileUtils.cp_r(pcol_path,"#{out_relpath}")
     
     # TODO Replace with real command 
     [
@@ -99,10 +98,10 @@ class CbrainTask::Piano < ClusterTask
       self.addlog("We couldn't find the result subdirectory '#{output}' !")
       return false # Failed On Cluster
     end
-    
+
     # Create and save outfile
     output_name  += "-#{self.run_id}"
-    outfile = safe_userfile_find_or_new(FileCollection,
+    outfile = safe_userfile_find_or_new(PianoOutput,
       :name             => output_name,
       :data_provider_id => self.results_data_provider_id
     )
@@ -112,6 +111,24 @@ class CbrainTask::Piano < ClusterTask
     self.addlog_to_userfiles_these_created_these( files , [ outfile ] )
     self.addlog("Saved result file #{output_name}")
 
+    # Create and save minc file
+
+    # list_files = outfile.list_files(".", :file).map {|f| f.name}
+    # self.addlog("files #{list_files}") 
+# 
+    # output_minc = []
+    # output_minc.each do |o|
+      # outfile = safe_userfile_find_or_new(MincFile,
+        # :name             => o
+        # :data_provider_id => self.results_data_provider_id
+      # )
+    # self.addlog_to_userfiles_these_created_these( files , [ outfile ] )
+    # self.addlog("Saved result file #{output_name}")
+    # end
+    
+    
+
+    
     params[:outfile_id] = outfile.id
     outfile.move_to_child_of(files[0])
 

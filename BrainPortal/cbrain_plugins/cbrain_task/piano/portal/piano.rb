@@ -67,12 +67,6 @@ class CbrainTask::Piano < PortalTask
     self.params_errors.add(:ref_region,  "can't be blank")     if !ref_region.present?
     self.params_errors.add(:pet_resolution,  "can't be blank") if !pet_resolution.present?
 
-    # Verify consistency between number of input collections and number of fake IDs
-    piano_col_ids = fake_run_pianocollection_ids.gsub(/\s+/m, ' ').gsub(/^\s+|\s+$/m, '').split(" ") || false
-    params[:fake_ids] = piano_col_ids
-    self.params_errors.add(:fake_run_pianocollection_ids, "You need to enter one ID by input collection.") if 
-      piano_col_ids && collection_ids.count != piano_col_ids.count
-    
     ""
   end
 

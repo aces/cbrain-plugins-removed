@@ -29,14 +29,6 @@ Input PIANO PET files:
   <% end %>
 </ul>
 
-<!-- Output Name -->
-Output name: <br/>
-<%= form.params_text_field :output_name %><br/>
-<small class="medium_paragraph">
-  If you don't fill this option, the output name will have the following format {input_name_without_extension}-{task_number}-{run_number}<br>
-  Otherwise, the output name will have the following format {output_name}-{task_number}-{run_number}<br/>
-</small>
-
 <!-- Other options -->
 <p>
 Reference region:
@@ -56,15 +48,3 @@ PET processing resolution:
                             [ "3mm",                   "3" ]
                           ], params[:pet_resolution]) %>
 </select>
-
-<p>
-<%= form.params_check_box :grey_matter_correction %><%= form.params_label :grey_matter_correction, "Run with grey matter correction." %><br/>
-
-<!-- Fake run -->
- <hr>
- <BIG>Fake run:</BIG><P>
- Enter the numeric ID of a pre-existing Piano Output(s) to use it as 'pretend' output(s),</br>
- you must enter one ID by input collection, IDs need to be separated by white spaces</br>
- <%= form.params_text_field :fake_run_pianocollection_ids %>
-
-
