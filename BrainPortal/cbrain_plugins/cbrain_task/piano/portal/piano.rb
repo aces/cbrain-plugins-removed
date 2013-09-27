@@ -122,7 +122,7 @@ class CbrainTask::Piano < PortalTask
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :outfile_id => true, :t1 => true, :pet => true, :fake_ids => true  }
+    { :outfile_ids => true, :t1 => true, :pet => true, :fake_ids => true  }
   end
 
 end

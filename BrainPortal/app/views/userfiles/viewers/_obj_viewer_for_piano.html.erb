@@ -38,7 +38,7 @@
 	<form id="datafile-form" method="POST"  action="/upload/minc" enctype="multipart/form-data">
 
 	 <%- 
-	    surface_dir = "tmp/surfaces" # (@userfile.cache_full_path + "surfaces").to_s.sub(/^#{@userfile.name}\/+/, "")
+	    surface_dir = "surfaces"# (@userfile.cache_full_path + "surfaces").to_s.sub(/^#{@userfile.name}\/+/, "")
 	    surfaces = @userfile.list_files(surface_dir).map(&:name).select { |n| n =~ /\.obj$/ }
 	    surfaces = surfaces.map { |file| Pathname.new(file).basename }
 	-%>
@@ -49,7 +49,7 @@
 	   <%= options_for_select   surfaces %>
          </select>
 	 <%- 
-	    thickness_dir = "tmp/thickness" #(@userfile.cache_full_path + "thickness").to_s.sub(/^#{@userfile.name}\/+/, "")
+	    thickness_dir = "suvr" #(@userfile.cache_full_path + "thickness").to_s.sub(/^#{@userfile.name}\/+/, "")
 	    thickness = @userfile.list_files(thickness_dir).map(&:name).select { |n| n =~ /\.txt$/ }
 	    thickness = thickness.map { |file| Pathname.new(file).basename }
 	-%>
@@ -161,16 +161,16 @@
       
       jQuery(".button").button();
 
-      var surfview = new SurfView("<%= content_userfile_path(@userfile) %>?content_loader=collection_file&arguments=<%= @userfile.name %>/tmp/surfaces/"+"<%= surfaces[0]%>");
+      var surfview = new SurfView("<%= content_userfile_path(@userfile) %>?content_loader=collection_file&arguments=<%= @userfile.name %>/surfaces/"+"<%= surfaces[0]%>");
       
       jQuery("#objfile").change(function(event) {
        surfview.brainbrowser.clearScreen();
-       surfview.brainbrowser.loadObjFromUrl("<%= content_userfile_path(@userfile) %>?content_loader=collection_file&arguments=<%= @userfile.name %>/tmp/surfaces/%>"+ $(event.target).val());
+       surfview.brainbrowser.loadObjFromUrl("<%= content_userfile_path(@userfile) %>?content_loader=collection_file&arguments=<%= @userfile.name %>/surfaces/"+ $(event.target).val());
       });
       
       jQuery("#datafile").change(function(event) {
         
-        surfview.brainbrowser.loadDataFromUrl("<%= content_userfile_path(@userfile) %>?content_loader=collection_file&arguments=<%= @userfile.name %>/tmp/thickness/"+ $(event.target).val());
+        surfview.brainbrowser.loadDataFromUrl("<%= content_userfile_path(@userfile) %>?content_loader=collection_file&arguments=<%= @userfile.name %>/suvr/"+ $(event.target).val());
       });
 
       jQuery("#spectrum").change(function() {

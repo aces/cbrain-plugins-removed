@@ -99,7 +99,7 @@ class CbrainTask::Piano < ClusterTask
       return false # Failed On Cluster
     end
 
-    params[:outfile_id] = []
+    params[:outfile_ids] = []
     # Create and save minc file
     list_files = Dir.glob("#{output}/*")
     list_files.each do |f|
@@ -116,7 +116,7 @@ class CbrainTask::Piano < ClusterTask
       self.addlog_to_userfiles_these_created_these( files , [ outfile ] )
       self.addlog("Saved result file #{output_name}")
       outfile.move_to_child_of(files[0])
-      params[:outfile_id] << outfile.id
+      params[:outfile_ids] << outfile.id
     end
 
 
@@ -135,7 +135,7 @@ class CbrainTask::Piano < ClusterTask
 
 
     
-    params[:outfile_id] << outfile.id
+    params[:outfile_ids] << outfile.id
     outfile.move_to_child_of(files[0])
 
     true
