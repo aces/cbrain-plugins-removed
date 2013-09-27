@@ -50,7 +50,7 @@ class CbrainTask::Piano < ClusterTask
       self.safe_symlink(cache_path, col.name)
     end
     
-    safe_mkdir("piano_out",0700) # may already exist
+    # safe_mkdir("piano_out",0700) # may already exist
     true
   end
 
@@ -99,7 +99,29 @@ class CbrainTask::Piano < ClusterTask
       return false # Failed On Cluster
     end
 
-    # Create and save outfile
+    params[:outfile_id] = []
+    # Create and save minc file
+    list_files = Dir.glob("#{output}/*")
+    list_files.each do |f|
+      next if f !~ /.mnc$/
+      new_name = f.gsub(/.mnc$/,"-#{self.run_id}.mnc")
+      new_name = File.basename(new_name)
+      outfile = safe_userfile_find_or_new(MincFile,
+        :name             => new_name,
+        :data_provider_id => self.results_data_provider_id
+      )
+      outfile.save!
+      outfile.cache_copy_from_local_file("#{f}")
+      
+      self.addlog_to_userfiles_these_created_these( files , [ outfile ] )
+      self.addlog("Saved result file #{output_name}")
+      outfile.move_to_child_of(files[0])
+      params[:outfile_id] << outfile.id
+    end
+
+
+    
+    # Create and save outfile collection
     output_name  += "-#{self.run_id}"
     outfile = safe_userfile_find_or_new(PianoOutput,
       :name             => output_name,
@@ -111,25 +133,9 @@ class CbrainTask::Piano < ClusterTask
     self.addlog_to_userfiles_these_created_these( files , [ outfile ] )
     self.addlog("Saved result file #{output_name}")
 
-    # Create and save minc file
-
-    # list_files = outfile.list_files(".", :file).map {|f| f.name}
-    # self.addlog("files #{list_files}") 
-# 
-    # output_minc = []
-    # output_minc.each do |o|
-      # outfile = safe_userfile_find_or_new(MincFile,
-        # :name             => o
-        # :data_provider_id => self.results_data_provider_id
-      # )
-    # self.addlog_to_userfiles_these_created_these( files , [ outfile ] )
-    # self.addlog("Saved result file #{output_name}")
-    # end
-    
-    
 
     
-    params[:outfile_id] = outfile.id
+    params[:outfile_id] << outfile.id
     outfile.move_to_child_of(files[0])
 
     true

@@ -35,7 +35,9 @@
 
 <strong>Output:</strong> 
 <ul>
-  <li><%= link_to_userfile_if_accessible params[:outfile_id] %></li>
+   <% params[:outfile_id].each do |id| %>
+    <li><%= link_to_userfile_if_accessible id %></li>
+  <% end %>
 </ul>
 <p>
 
