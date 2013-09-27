@@ -76,7 +76,7 @@ class CbrainTask::Piano < ClusterTask
     [
       "echo Running PIANO",
       "echo piano.pl #{t1} #{pet} #{out_relpath}",
-      "sleep 20"
+      "sleep 5"
     ]
   end
 
