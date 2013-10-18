@@ -73,6 +73,35 @@ class MacaccCollection < FileCollection
     #pending implementatino
   end
 
+  #
+  # Exceptions to prevent large data transfers (content supposed to be streamed only)
+  #
+
+  def sync_to_cache(*args)
+    raise "Operation not supported"
+  end
+
+  def sync_to_provider(*args)
+    raise "Operation not supported"
+  end
+
+  def cache_prepare(*args)
+    raise "Operation not supported"
+  end
+
+  def cache_readhandle(*args)
+    raise "Operation not supported"
+  end
+
+  def cache_writehandle(*args)
+    raise "Operation not supported"
+  end
+
+  def cache_erase(*args)
+    raise "Operation not supported"
+  end
+
+
   ###############################
   #
   # Content loaders
