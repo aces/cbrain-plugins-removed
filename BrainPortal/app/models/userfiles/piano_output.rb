@@ -36,6 +36,13 @@ class PianoOutput < FileCollection
   
   reset_viewers
   has_viewer    :piano_output
-  has_viewer    :partial => "piano_output/obj_viewer_launcher_for_piano", :name => "Surface Viewer",  :if  => Proc.new { |u| u.is_locally_synced? }
+  has_viewer    :partial => "surface_viewer", :name => "Surface Viewer",  :if  => Proc.new { |u| u.is_locally_synced? }
   
+  def surface_dir
+    "surfaces"
+  end 
+
+  def thickness_dir
+    "suvr"
+  end 
 end
