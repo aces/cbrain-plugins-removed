@@ -25,9 +25,7 @@
 class JivFile < FileCollection
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
-  
-  #has_viewer :partial  => "jiv_file", :if  => :is_locally_synced? 
-  
+    
   def format_name #:nodoc:
     "JIV"
   end
