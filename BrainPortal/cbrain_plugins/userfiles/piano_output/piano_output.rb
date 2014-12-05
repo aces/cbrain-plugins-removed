@@ -1,5 +1,4 @@
 
-<%-
 #
 # CBRAIN Project
 #
@@ -18,9 +17,23 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
--%>
 
-<a id="launch_macacc" class="macacc_link" data-viewer="<%= display_userfile_path(@userfile, :viewer  => "macacc_collection_viewer", :apply_div  => false) %>" data-content-url="<%= content_userfile_path(@userfile) %>">Launch Macacc 3d</a>
+# Piano output model
+class PianoOutput < FileCollection
 
+  Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
+
+  def self.pretty_type #:nodoc:
+    "PIANO PET Output"
+  end
+
+  def surface_dir #:nodoc:
+    "surfaces"
+  end
+
+  def thickness_dir #:nodoc:
+    "suvr"
+  end
+end

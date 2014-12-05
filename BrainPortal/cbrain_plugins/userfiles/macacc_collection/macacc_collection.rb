@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # Model to represent a Macacc dataset.
@@ -25,17 +25,17 @@ class MacaccCollection < FileCollection
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
-  reset_viewers 
+  reset_viewers
   has_viewer    :macacc_collection
 
   has_content   :model_file
   has_content   :method  => :get_vertex, :type => :gzip
-                               
+
   private
 
-  #Build the path to the Macacc file associated with the vertex selected and 
+  #Build the path to the Macacc file associated with the vertex selected and
   #parameters provided by interface
-  def build_path(modality,sk,stat,vertex) 
+  def build_path(modality,sk,stat,vertex)
     stat=get_stat_path(stat)
     modality=get_modality_path(modality)
     #if the stat is invalid return false to show an error
@@ -45,7 +45,7 @@ class MacaccCollection < FileCollection
       {:file => "public/404.html", :status => "404"}
     end
   end
-  
+
   #Generate the modality folder name  in path
   def get_modality_path(modality)
     if modality == "CT"
@@ -109,7 +109,7 @@ class MacaccCollection < FileCollection
   ###############################
 
   def model_file #:nodoc:
-    "public/models/surf_reg_model_both.obj" 
+    "public/models/surf_reg_model_both.obj"
   end
 
   def vertex_file(modality, sk, statistic, vertex) #:nodoc:
