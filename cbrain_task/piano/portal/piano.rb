@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # A subclass of CbrainTask to launch Piano.
@@ -28,15 +28,17 @@ class CbrainTask::Piano < PortalTask
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.properties #:nodoc:
-    { :use_parallelizer => true }
+    {
+      :use_parallelizer => true
+    }
   end
-  
+
   # Returns the scientific parameters common to all the PIANO
   # jobs we're about to launch
   def self.default_launch_args #:nodoc:
     {}
   end
-  
+
   def before_form #:nodoc:
     params    = self.params
 
@@ -45,26 +47,26 @@ class CbrainTask::Piano < PortalTask
     collections.each do |collection|
       cb_error "Error: the input collection for this task doesn't exist anymore." unless collection
       cb_error "Error: '#{collection.name}' does not seem to be a Piano Output collection." unless collection.is_a?(PianoInput)
-    end 
-    
+    end
+
     ""
   end
 
   def after_form #:nodoc:
     params = self.params
 
-    collection_ids               = params[:interface_userfile_ids] || []
+    # collection_ids               = params[:interface_userfile_ids] || []
     output_name                  = params[:output_name]
     ref_region                   = params[:ref_region]
     pet_resolution               = params[:pet_resolution]
-    grey_matter_correction       = params[:grey_matter_correction]
-    fake_run_pianocollection_ids = params[:fake_run_pianocollection_ids] || []
+    # grey_matter_correction       = params[:grey_matter_correction]
+    # fake_run_pianocollection_ids = params[:fake_run_pianocollection_ids] || []
 
-    # Check output_name 
+    # Check output_name
     self.params_errors.add(:output_name, "provided contains some unacceptable characters.") unless output_name.blank? || is_legal_output_name?(output_name)
 
     # Check other option
-    self.params_errors.add(:ref_region,  "can't be blank")     if !ref_region.present?
+    self.params_errors.add(:ref_region,      "can't be blank") if !ref_region.present?
     self.params_errors.add(:pet_resolution,  "can't be blank") if !pet_resolution.present?
 
     ""
@@ -74,10 +76,9 @@ class CbrainTask::Piano < PortalTask
   def final_task_list #:nodoc:
     params       = self.params
 
-    output_name  = params[:output_name].presence   || ""
     ids          = params[:interface_userfile_ids] || []
     fake_run_ids = params[:fake_ids] || []
-    
+
     task_list  = []
     ids.each do |id|
       task = self.dup # not .clone, as of Rails 3.1.10
@@ -89,7 +90,7 @@ class CbrainTask::Piano < PortalTask
     task_list.each do |task|
 
       ids            = task.params[:interface_userfile_ids]
-      userfile_names = Userfile.find(ids).map &:name
+      userfile_names = Userfile.find(ids).map(&:name)
       input_name     = userfile_names[0]
 
       # Verify output_name
@@ -112,17 +113,23 @@ class CbrainTask::Piano < PortalTask
     task_list
   end
 
-  
+
   def self.pretty_params_names #:nodoc:
-    { :output_name    => 'Output name',
-      :ref_region     => "Reference region",
-      :pet_resolution => "PET processing resolution",
+    {
+      :output_name                  => 'Output name',
+      :ref_region                   => "Reference region",
+      :pet_resolution               => "PET processing resolution",
       :fake_run_pianocollection_ids => "IDs of pre-existing Piano Output"
     }
   end
 
   def untouchable_params_attributes #:nodoc:
-    { :outfile_ids => true, :t1 => true, :pet => true, :fake_ids => true  }
+    {
+      :outfile_ids => true,
+      :t1          => true,
+      :pet         => true,
+      :fake_ids    => true
+    }
   end
 
 end
