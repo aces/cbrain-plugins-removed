@@ -17,7 +17,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.  
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
 # Model for JIV files; it's structured as a subdirectory
@@ -25,27 +25,23 @@
 class JivFile < FileCollection
 
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
-    
-  def format_name #:nodoc:
-    "JIV"
-  end
-  
+
   def self.file_name_pattern #:nodoc:
     /\.jiv$/i
   end
-  
+
   def base_name #:nodoc:
     @base_name ||= self.name.sub(/\.jiv$/, "")
   end
-  
+
   def header_path #:nodoc:
     @header_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.header$/  }
   end
-  
+
   def raw_byte_path #:nodoc:
     @raw_byte_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.raw_byte/  }
   end
-  
+
   def gzipped? #:nodoc:
     @gzipped ||= self.raw_byte_path =~ /\.gz$/
   end
