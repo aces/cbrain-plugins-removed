@@ -1,6 +1,7 @@
-v1.0.0 -#- 2016-08-18 14:03:14 -0400 -#- CBRAIN Team -#- __cbrain-plugins-removed_TAG__
-14bbac8fc4a7bf14543a5e347f8904fe1c977e81 -#- 2015-06-08 15:57:59 -0400 -#- Pierre Rioux -#- __cbrain-plugins-removed_HEAD__
-b885c15370d54cf3b872a531c18ce23c9022e4ea -#- 2015-04-20 17:06:26 -0400 -#- Natacha Beck -#- cbrain_task/piano/bourreau/piano.rb
+v4.6.1 -#- 2016-12-19 16:06:54 -0500 -#- CBRAIN Team -#- __cbrain-plugins-removed_TAG__
+bf305125276f2975b71debf865709c9d0fb19f86 -#- 2016-12-19 16:06:09 -0500 -#- Pierre Rioux -#- __cbrain-plugins-removed_HEAD__
+e7fa62df628d2880bc221f02a4d94772faa70287 -#- 2016-08-18 14:18:29 -0400 -#- Pierre Rioux -#- cbrain_file_revisions.csv
+bf305125276f2975b71debf865709c9d0fb19f86 -#- 2016-12-19 16:06:09 -0500 -#- Pierre Rioux -#- cbrain_task/piano/bourreau/piano.rb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/piano/common/piano.rb
 b885c15370d54cf3b872a531c18ce23c9022e4ea -#- 2015-04-20 17:06:26 -0400 -#- Natacha Beck -#- cbrain_task/piano/portal/piano.rb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/piano/views/_show_params.html.erb
@@ -17,7 +18,7 @@ fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierr
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/snoozer/views/_task_params.html.erb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/snoozer/views/public/edit_params_help.html
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- userfiles/civet_collection/civet_collection.rb
-4e6faf0f17d393f5bc59915afbc31d86e9a94ed2 -#- 2015-06-08 15:55:45 -0400 -#- Pierre Rioux -#- userfiles/jiv_file/jiv_file.rb
+bf305125276f2975b71debf865709c9d0fb19f86 -#- 2016-12-19 16:06:09 -0500 -#- Pierre Rioux -#- userfiles/jiv_file/jiv_file.rb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- userfiles/macacc_collection/macacc_collection.rb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- userfiles/macacc_collection/views/_macacc_collection.html.erb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- userfiles/macacc_collection/views/_macacc_collection_viewer.html.erb
