@@ -103,8 +103,8 @@ class CbrainTask::Piano < ClusterTask
     # Create and save minc file
     list_files = Dir.glob("#{output}/*")
     list_files.each do |f|
-      next if f !~ /.mnc$/
-      new_name = f.gsub(/.mnc$/,"-#{self.run_id}.mnc")
+      next if f !~ /.mnc\z/
+      new_name = f.gsub(/.mnc\z/,"-#{self.run_id}.mnc")
       new_name = File.basename(new_name)
       outfile = safe_userfile_find_or_new(MincFile,
         :name             => new_name,

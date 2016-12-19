@@ -27,15 +27,15 @@ class JivFile < FileCollection
   Revision_info=CbrainFileRevision[__FILE__] #:nodoc:
 
   def self.file_name_pattern #:nodoc:
-    /\.jiv$/i
+    /\.jiv\z/i
   end
 
   def base_name #:nodoc:
-    @base_name ||= self.name.sub(/\.jiv$/, "")
+    @base_name ||= self.name.sub(/\.jiv\z/, "")
   end
 
   def header_path #:nodoc:
-    @header_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.header$/  }
+    @header_path ||= self.list_files.map(&:name).find{ |file| file =~ /\.header\z/  }
   end
 
   def raw_byte_path #:nodoc:
@@ -43,7 +43,7 @@ class JivFile < FileCollection
   end
 
   def gzipped? #:nodoc:
-    @gzipped ||= self.raw_byte_path =~ /\.gz$/
+    @gzipped ||= self.raw_byte_path =~ /\.gz\z/
   end
 
 end
