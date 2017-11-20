@@ -43,7 +43,7 @@ class CbrainTask::Piano < PortalTask
     params    = self.params
 
     collection_ids  = params[:interface_userfile_ids] || []
-    collections     = Userfile.find_all_by_id(collection_ids)
+    collections     = Userfile.where(id: collection_ids).all.to_a
     collections.each do |collection|
       cb_error "Error: the input collection for this task doesn't exist anymore." unless collection
       cb_error "Error: '#{collection.name}' does not seem to be a Piano Output collection." unless collection.is_a?(PianoInput)

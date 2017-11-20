@@ -30,7 +30,7 @@ class CbrainTask::Piano < ClusterTask
   def setup #:nodoc:
     collection_ids = params[:interface_userfile_ids] || []
 
-    collections    = Userfile.find_all_by_id(collection_ids)
+    collections    = Userfile.where(id: collection_ids).all.to_a
     if collections.count > 1
       self.addlog("You can only launch PIANO on 1 collection.")
       return false
@@ -85,7 +85,7 @@ class CbrainTask::Piano < ClusterTask
 
     # Define dp
     file_ids   = params[:interface_userfile_ids] || []
-    files      = Userfile.find_all_by_id(file_ids)
+    files      = Userfile.where(id: file_ids).all.to_a
     self.results_data_provider_id ||= files[0].data_provider_id
 
     # Where we find this subject's results
