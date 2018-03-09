@@ -1,9 +1,9 @@
-v4.6.1 -#- 2016-12-19 16:06:54 -0500 -#- CBRAIN Team -#- __cbrain-plugins-removed_TAG__
-bf305125276f2975b71debf865709c9d0fb19f86 -#- 2016-12-19 16:06:09 -0500 -#- Pierre Rioux -#- __cbrain-plugins-removed_HEAD__
-e7fa62df628d2880bc221f02a4d94772faa70287 -#- 2016-08-18 14:18:29 -0400 -#- Pierre Rioux -#- cbrain_file_revisions.csv
-bf305125276f2975b71debf865709c9d0fb19f86 -#- 2016-12-19 16:06:09 -0500 -#- Pierre Rioux -#- cbrain_task/piano/bourreau/piano.rb
+v5.0.2 -#- 2018-03-09 11:56:48 -0500 -#- CBRAIN Team -#- __cbrain-plugins-removed_TAG__
+7ef86a7c8b866d110f15e2a643563f439bed4e99 -#- 2017-11-20 13:38:58 -0500 -#- Natacha Beck -#- __cbrain-plugins-removed_HEAD__
+d5b35b9415e7d86b15dccbc04428bd8cd2b9de9a -#- 2016-12-19 16:08:04 -0500 -#- Pierre Rioux -#- cbrain_file_revisions.csv
+7ef86a7c8b866d110f15e2a643563f439bed4e99 -#- 2017-11-20 13:38:58 -0500 -#- Natacha Beck -#- cbrain_task/piano/bourreau/piano.rb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/piano/common/piano.rb
-b885c15370d54cf3b872a531c18ce23c9022e4ea -#- 2015-04-20 17:06:26 -0400 -#- Natacha Beck -#- cbrain_task/piano/portal/piano.rb
+7ef86a7c8b866d110f15e2a643563f439bed4e99 -#- 2017-11-20 13:38:58 -0500 -#- Natacha Beck -#- cbrain_task/piano/portal/piano.rb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/piano/views/_show_params.html.erb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/piano/views/_task_params.html.erb
 fec46111374e161aca42715649c3bbee9a9e33c9 -#- 2015-01-13 14:36:36 -0500 -#- Pierre Rioux -#- cbrain_task/piano/views/public/edit_params_help.html
